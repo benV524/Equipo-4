@@ -1,0 +1,14 @@
+dao\iCrud.class
+com\mycompany\mavenproject1\resources\JakartaEE8Resource.class
+servicios\FactoriaServiciosImpl.class
+db\ConexionOracleXE.class
+servicios\IniciadorServicios.class
+modelo\ExcepcionPersonalizada.class
+modelo\Persona.class
+com\mycompany\mavenproject1\JakartaRestConfiguration.class
+dao\PersonaDAO.class
+db\ConexionGenericaDB.class
+db\ConexionMySql.class
+controlador\Controlador.class
+servicios\iFactoria.class
+db\ConexionSqlite3.class

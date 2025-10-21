@@ -10,7 +10,7 @@
         <br>
         <br>
         <div class="container">
-            <a class="btn btn-success btn-lg" href="Controlador?accion=Listar">Ir a CRUD Persona</a>
+            <a class="btn btn-success btn-lg" href="Controlador?accion=Listar">Ir a CRUD Persona Prueba de Cambio</a>
         </div>
     </body>
 </html>

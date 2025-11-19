@@ -4,13 +4,20 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <link href="./css/bootstrap.css" rel="stylesheet" type="text/css"/>
-        <title>JSP Page <%=request.getContextPath()%></title>
+        <title>Inicio - Inspectoria</title>
     </head>
     <body>
         <br>
+        <div class="container">
+            <a class="btn btn-success btn-lg" href="Controlador?accion=listar">
+                Ir a CRUD Persona Prueba de Cambio
+            </a>
+        </div>
         <br>
         <div class="container">
-            <a class="btn btn-success btn-lg" href="Controlador?accion=Listar">Ir a CRUD Persona Prueba de Cambio</a>
+            <a class="btn btn-success btn-lg" href="ControladorDesregulaciones?accion=Inicio">
+                Desregulaciones
+            </a>
         </div>
     </body>
 </html>

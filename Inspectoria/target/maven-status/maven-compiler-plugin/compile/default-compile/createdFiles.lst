@@ -1,5 +1,6 @@
 dao\iCrud.class
 com\mycompany\mavenproject1\resources\JakartaEE8Resource.class
+controlador\ControladorDesregulaciones.class
 servicios\FactoriaServiciosImpl.class
 db\ConexionOracleXE.class
 servicios\IniciadorServicios.class

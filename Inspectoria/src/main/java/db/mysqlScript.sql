@@ -1,5 +1,5 @@
 --BD
-CREATE DATABASE IF NOT EXISTS prgavz;
+CREATE DATABASE IF NOT EXISTS inspectoria;
 USE prgavz;
 -- TABLA: protocolo_dec
 CREATE TABLE IF NOT EXISTS protocolo_dec (

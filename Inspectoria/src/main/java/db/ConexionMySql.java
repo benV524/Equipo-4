@@ -2,20 +2,33 @@ package db;
 
 import java.sql.DriverManager;
 
-public final class ConexionMySql extends ConexionGenericaDB
-{
-    
-    public ConexionMySql() throws java.lang.ClassNotFoundException, java.lang.InstantiationException, java.lang.IllegalAccessException, java.sql.SQLException, java.lang.Exception
-    {
-        this("jdbc:mysql://", "com.mysql.jdbc.Driver", "localhost", ":3306"     , "prgavz"        , "?charSet=LATIN1", "root"         , "1234");
-    } 
-    
+public final class ConexionMySql extends ConexionGenericaDB {
 
-    public ConexionMySql(String jdbc, String driverClass, String host, String port, String database, String opciones, String username, String password) throws java.lang.ClassNotFoundException, java.lang.InstantiationException, java.lang.IllegalAccessException, java.sql.SQLException, java.lang.Exception
-    {
+    public ConexionMySql() throws Exception {
+        this(
+            "jdbc:mysql://",
+            "com.mysql.cj.jdbc.Driver",  // DRIVER MODERNO
+            "localhost",
+            ":3306",
+            "inspectoria",               // <<< NOMBRE DE TU BASE REAL
+            "?useUnicode=true&characterEncoding=UTF-8&serverTimezone=America/Santiago",
+            "root",
+            "1234"
+        );
+    }
+
+    public ConexionMySql(String jdbc, String driverClass, String host, String port,
+                         String database, String opciones, String username, String password)
+            throws Exception {
+
         super(jdbc, driverClass, host, port, database, opciones, username, password);
+
+        // conectar
+        Class.forName(driverClass); // Carga del driver
         super.conexion = DriverManager.getConnection(super.url, username, password);
+
+        // Metadatos
         super.databaseMetadata = conexion.getMetaData();
     }
-      
-}//class
+
+}

@@ -1,9 +1,12 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <title>Registrar desregulación</title>
 </head>
 
@@ -20,7 +23,14 @@
 
         <div class="col-md-4">
             <label class="form-label">ID Alumno</label>
-            <input type="number" class="form-control" name="idAlumno" required>
+            <select class="form-select" name="idAlumno" id="buscadorAlumnos" required>
+                <option value="">Buscar...</option>
+                <c:forEach var="a" items="${listaAlumnos}">
+                    <option value="${a.idAlumno}">
+                        ${a.nombres} ${a.apellidos} - (RUT: ${a.rut})
+                    </option>
+                </c:forEach>
+            </select>
         </div>
 
         <div class="col-md-4">
@@ -78,6 +88,19 @@
 
     </form>
 </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#buscadorAlumnos').select2({
+            placeholder: "Buscar alumno por nombre o RUT...",
+            allowClear: true,
+            width: '100%'
+        });
+    });
+</script>
 
 </body>
 </html>

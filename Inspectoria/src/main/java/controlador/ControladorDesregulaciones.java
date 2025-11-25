@@ -1,6 +1,8 @@
 package controlador;
 
+import dao.AlumnoDAO;
 import dao.ProtocoloDecDAO;
+import modelo.Alumno;
 import modelo.ProtocoloDec;
 
 import java.io.IOException;
@@ -15,12 +17,12 @@ public class ControladorDesregulaciones extends HttpServlet {
     private final ProtocoloDecDAO protocoloDAO = new ProtocoloDecDAO() {
         @Override
         public int update(ProtocoloDec p) throws Exception {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            throw new UnsupportedOperationException("Not supported yet.");
         }
 
         @Override
         public int delete(int id) throws Exception {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+            throw new UnsupportedOperationException("Not supported yet.");
         }
     };
 
@@ -48,6 +50,9 @@ public class ControladorDesregulaciones extends HttpServlet {
                 }
 
                 case "Registrar":
+                    AlumnoDAO alumnoDAO = new AlumnoDAO();
+                    ArrayList<Alumno> listaAlumnos = alumnoDAO.findAll();
+                    request.setAttribute("listaAlumnos", listaAlumnos);
                     ruta = "vistas/registrar.jsp";
                     break;
 
@@ -55,7 +60,6 @@ public class ControladorDesregulaciones extends HttpServlet {
                     int idAlumno = Integer.parseInt(request.getParameter("idAlumno"));
                     int idFuncionario = Integer.parseInt(request.getParameter("idFuncionario"));
 
-                    // idCausa puede venir vacío
                     String idCausaStr = request.getParameter("idCausa");
                     Integer idCausa = null;
                     if (idCausaStr != null && !idCausaStr.trim().isEmpty()) {
@@ -101,7 +105,7 @@ public class ControladorDesregulaciones extends HttpServlet {
                 }
 
                 case "Causas":
-                case "Indicadores":   // ambos llevan al mismo catálogo
+                case "Indicadores":
                     ruta = "vistas/cat-causas.jsp";
                     break;
 

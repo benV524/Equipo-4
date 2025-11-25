@@ -1,70 +1,83 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet" type="text/css"/>
-        <title>Registrar Desregulación</title>
-    </head>
-    <body class="bg-light">
-        <div class="container mt-4">
-            <h3 class="mb-3">Registrar nuevo protocolo</h3>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet">
+    <title>Registrar desregulación</title>
+</head>
 
-            <form class="row g-3" method="post" enctype="multipart/form-data">
-                <div class="col-md-3">
-                    <label class="form-label">Curso</label>
-                    <select class="form-select" name="curso"></select>
-                </div>
+<body class="bg-light">
+<div class="container mt-4">
 
-                <div class="col-md-3">
-                    <label class="form-label">Estudiante</label>
-                    <select class="form-select" name="estudiante"></select>
-                </div>
+    <h3 class="fw-bold mb-3">Registrar nuevo caso</h3>
 
-                <div class="col-md-3">
-                    <label class="form-label">Fecha/Hora</label>
-                    <input type="datetime-local" class="form-control" name="fecha">
-                </div>
+    <form class="row g-3 bg-white p-4 rounded shadow-sm"
+          action="${pageContext.request.contextPath}/ControladorDesregulaciones"
+          method="post">
 
-                <div class="col-md-3">
-                    <label class="form-label">Lugar</label>
-                    <select class="form-select" name="lugar">
-                        <option>Dentro del aula</option>
-                        <option>Fuera del aula</option>
-                    </select>
-                </div>
+        <input type="hidden" name="accion" value="GuardarRegistro"/>
 
-                <div class="col-md-3">
-                    <label class="form-label">Sububicación</label>
-                    <input type="text" class="form-control" name="sububicacion">
-                </div>
-
-                <div class="col-md-3">
-                    <label class="form-label">Causa(s)</label>
-                    <select multiple class="form-select" name="causas"></select>
-                </div>
-
-                <div class="col-md-12">
-                    <label class="form-label">Descripción</label>
-                    <textarea class="form-control" name="descripcion" rows="4"></textarea>
-                </div>
-
-                <div class="col-md-4">
-                    <label class="form-label">Evidencias (foto/pdf)</label>
-                    <input type="file" class="form-control" name="evidencias" multiple>
-                </div>
-
-                <div class="col-md-4">
-                    <label class="form-label">Funcionario que vio la situación</label>
-                    <input type="text" class="form-control" name="funcionario">
-                </div>
-
-                <div class="col-md-12 mt-3">
-                    <button type="submit" class="btn btn-success">Guardar</button>
-                    <a href="${pageContext.request.contextPath}/ControladorDesregulaciones?accion=Inicio"
-                       class="btn btn-secondary">Cancelar</a>
-                </div>
-            </form>
+        <div class="col-md-4">
+            <label class="form-label">ID Alumno</label>
+            <input type="number" class="form-control" name="idAlumno" required>
         </div>
-    </body>
+
+        <div class="col-md-4">
+            <label class="form-label">ID Funcionario</label>
+            <input type="number" class="form-control" name="idFuncionario" required>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">ID Causa (opcional)</label>
+            <input type="number" class="form-control" name="idCausa"
+                   placeholder="Ej: 1, 2, 3...">
+            <div class="form-text">
+                Puedes revisar los IDs en “Catálogo de causas”.
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Fecha y hora</label>
+            <input type="datetime-local" class="form-control" name="fechaHora" required>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Lugar</label>
+            <select class="form-select" name="lugar" required>
+                <option value="Dentro del aula">Dentro del aula</option>
+                <option value="Fuera del aula">Fuera del aula</option>
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Sububicación</label>
+            <input type="text" class="form-control" name="sububicacion"
+                   placeholder="Ej: Patio, Pasillo, Laboratorio...">
+        </div>
+
+        <div class="col-md-12">
+            <label class="form-label">Descripción del hecho</label>
+            <textarea class="form-control" name="descripcion" rows="4"
+                      placeholder="Describe lo ocurrido..."></textarea>
+        </div>
+
+        <div class="col-md-12">
+            <label class="form-label">Evidencia (ruta o nombre de archivo)</label>
+            <input type="text" class="form-control" name="evidencia"
+                   placeholder="Ej: foto1.jpg, carpeta/evidencia.pdf">
+        </div>
+
+        <div class="col-12 d-flex gap-2 mt-2">
+            <button class="btn btn-success">Guardar caso</button>
+            <a class="btn btn-outline-secondary"
+               href="${pageContext.request.contextPath}/ControladorDesregulaciones?accion=Inicio">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+</div>
+
+</body>
 </html>

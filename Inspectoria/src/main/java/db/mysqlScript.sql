@@ -1,7 +1,27 @@
---BD
 CREATE DATABASE IF NOT EXISTS prgavz;
 USE prgavz;
--- TABLA: protocolo_dec
+
+CREATE TABLE IF NOT EXISTS alumno (
+    id_alumno INT AUTO_INCREMENT PRIMARY KEY,
+    nombres VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    curso VARCHAR(50),  -- Ej: "2 Medio A"
+    rut VARCHAR(20)     -- Opcional
+);
+
+CREATE TABLE IF NOT EXISTS funcionario (
+    id_funcionario INT AUTO_INCREMENT PRIMARY KEY,
+    nombres VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    cargo VARCHAR(50),  
+    rut VARCHAR(20)     
+);
+
+CREATE TABLE IF NOT EXISTS causa (
+    id_causa INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_causa VARCHAR(120) NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS protocolo_dec (
     id_dec INT AUTO_INCREMENT PRIMARY KEY,
     id_alumno INT NOT NULL,
@@ -11,21 +31,23 @@ CREATE TABLE IF NOT EXISTS protocolo_dec (
     lugar ENUM('Dentro del aula', 'Fuera del aula') NOT NULL,
     sububicacion VARCHAR(100) DEFAULT NULL,
     descripcion TEXT,
-    evidencia VARCHAR(255) DEFAULT NULL, -- ruta o nombre del archivo
+    evidencia VARCHAR(255) DEFAULT NULL,
     estado ENUM('Abierto', 'En gestión', 'Cerrado', 'Anulado') DEFAULT 'Abierto',
     resolucion TEXT DEFAULT NULL,
-    -- Relaciones
     CONSTRAINT fk_protocolo_alumno FOREIGN KEY (id_alumno) REFERENCES alumno(id_alumno),
     CONSTRAINT fk_protocolo_funcionario FOREIGN KEY (id_funcionario) REFERENCES funcionario(id_funcionario),
-    CONSTRAINT fk_protocolo_causa FOREIGN KEY (id_causa) REFERENCES causa(id_causa),
-    
+    CONSTRAINT fk_protocolo_causa FOREIGN KEY (id_causa) REFERENCES causa(id_causa)
 );
- 
--- TABLA: causa
-CREATE TABLE IF NOT EXISTS causa (
-    id_causa INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_causa VARCHAR(120) NOT NULL,
-);
+INSERT INTO alumno (nombres, apellidos, curso, rut) VALUES 
+('Juan', 'Pérez', '1° Medio A', '21.111.111-1'),
+('Maria', 'González', '2° Básico B', '22.222.222-2'),
+('Pedro', 'Soto', '4° Medio C', '23.333.333-3');
+
+INSERT INTO funcionario (nombres, apellidos, cargo, rut) VALUES 
+('Roberto', 'Gómez', 'Inspector', '11.111.111-1'),
+('Laura', 'Vicuña', 'Profesora', '12.222.222-2'),
+('Carlos', 'Díaz', 'Director', '13.333.333-3');
+
 INSERT INTO causa (nombre_causa) VALUES
 ('Hambre'),
 ('Sueño'),
@@ -44,7 +66,6 @@ INSERT INTO causa (nombre_causa) VALUES
 ('Traer solo una parte de los materiales'),
 ('Sentirse incomprendido'),
 ('Hipersensibilidad táctil (molestia de etiquetas, ropa, texturas)'),
-('Sensibilidad a la textura de la comida (selectividad alimentaria)'),
+('Sensibilidad a la textura de la comida'),
 ('Evaluaciones'),
 ('Otros (especificar)');
-

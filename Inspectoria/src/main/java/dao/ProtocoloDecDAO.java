@@ -7,7 +7,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import servicios.FactoriaServiciosImpl;
 
-public class ProtocoloDecDAO implements iProtocoloCrud {
+public class ProtocoloDecDAO implements iProtocoloCRUD {
     
     private Connection con;
     private PreparedStatement ps;
@@ -117,5 +117,15 @@ public class ProtocoloDecDAO implements iProtocoloCrud {
         p.setEstado(rs.getString("estado"));
         p.setResolucion(rs.getString("resolucion"));
         return p;
+    }
+
+    @Override
+    public int update(ProtocoloDec p) throws Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public int delete(int id) throws Exception {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

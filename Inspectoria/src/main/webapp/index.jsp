@@ -1,5 +1,13 @@
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
+<%
+    if (session.getAttribute("usuarioLogeado") == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
+
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -11,9 +19,6 @@
         <h2 class="mb-4">Inspectoria - Inicio</h2>
 
         <div class="d-grid gap-3 col-6">
-            <a class="btn btn-success btn-lg" href="Controlador?accion=listar">
-                Ir a CRUD Persona (Prueba)
-            </a>
 
             <a class="btn btn-success btn-lg" href="ControladorDesregulaciones?accion=Inicio">
                 Desregulaciones

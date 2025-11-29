@@ -69,3 +69,11 @@ INSERT INTO causa (nombre_causa) VALUES
 ('Sensibilidad a la textura de la comida'),
 ('Evaluaciones'),
 ('Otros (especificar)');
+
+create table user(
+id int auto_increment primary key,
+usuario varchar(50),
+pass varchar(50),
+rol varchar(50)
+);
+insert into user (usuario,pass,rol) values ('Leo','1234', 'Profesor');

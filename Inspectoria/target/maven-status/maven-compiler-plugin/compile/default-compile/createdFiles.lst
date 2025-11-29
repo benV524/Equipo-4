@@ -10,7 +10,6 @@ dao\iCrudAlumno.class
 com\mycompany\mavenproject1\JakartaRestConfiguration.class
 modelo\ProtocoloDec.class
 controlador\Controlador.class
-.netbeans_automatic_build
 servicios\iFactoria.class
 db\ConexionSqlite3.class
 modelo\Causa.class
